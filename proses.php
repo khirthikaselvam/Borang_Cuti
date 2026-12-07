@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 include 'db.php';
 
@@ -12,9 +13,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $akhir = $_POST['tarikh_akhir'];
     $sebab = trim($_POST['sebab']);
 
+    // VALIDATION
     if (
-        $nama == "" || $matrik == "" || $program == "" ||
-        $sebab == "" || $akhir < $mula
+        $nama == "" ||
+        $matrik == "" ||
+        $program == "" ||
+        $sebab == "" ||
+        $akhir < $mula
     ) {
         die("Sila isi semua maklumat dengan betul.");
     }
@@ -23,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $_SESSION['nama'] = $nama;
     $_SESSION['matrik'] = $matrik;
 
-    // COOKIES - 7 DAYS
+    // COOKIES
     setcookie("nama", $nama, time() + (86400 * 7), "/");
 
     // MYSQL
@@ -36,18 +41,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $stmt->bind_param(
         "sssssss",
-        $nama, $matrik, $program, $jenis,
-        $mula, $akhir, $sebab
+        $nama,
+        $matrik,
+        $program,
+        $jenis,
+        $mula,
+        $akhir,
+        $sebab
     );
 
     if ($stmt->execute()) {
+
         header("Location: index.php?success=1");
         exit;
+
     } else {
-        echo "Ralat: " . $stmt->error;
+
+        echo "Error: " . $stmt->error;
+
     }
 
     $stmt->close();
     $conn->close();
 }
+
 ?>
+
