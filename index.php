@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 include 'db.php';
@@ -21,6 +22,14 @@ $show = $_GET['show'] ?? '';
             background-color: #f4f4f4;
         }
 
+        .header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            position: relative;
+        }
+
         .top-links {
             position: absolute;
             top: 20px;
@@ -28,15 +37,15 @@ $show = $_GET['show'] ?? '';
         }
 
         .top-links a {
-            color: black;
+            color: white;
             text-decoration: none;
             font-weight: bold;
-            margin-left: 5px;
+            margin-left: 8px;
         }
 
         .top-links a:hover {
-            color: blue;
             text-decoration: underline;
+            color: yellow;
         }
     </style>
 </head>
@@ -47,56 +56,72 @@ $show = $_GET['show'] ?? '';
 
     <div class="card shadow border-0">
 
-        <!-- TITLE AND THREE LINKS -->
-        <div class="card-header bg-white text-dark text-center p-4"
-             style="position:relative;">
+        <!-- HEADER WITH THREE LINKS -->
+
+        <div class="header">
 
             <div class="top-links">
+
                 <a href="index.php?show=session">[ Session ]</a>
+
                 <a href="index.php?show=cookies">[ Cookies ]</a>
+
                 <a href="index.php?show=mysql">[ MySQL ]</a>
+
             </div>
 
-            <h2 class="mt-4">Borang Permohonan Cuti</h2>
+            <h2 class="mt-4">BORANG PERMOHONAN CUTI</h2>
+
+            <p>Permohonan Cuti Pelajar</p>
 
         </div>
 
+
         <div class="card-body p-4">
 
-            <!-- SESSION INFORMATION -->
+            <!-- SESSION -->
+
             <?php if ($show == "session"): ?>
 
                 <div class="alert alert-primary">
+
                     <h5>Session Information</h5>
 
                     Nama:
                     <?= htmlspecialchars($_SESSION['nama'] ?? 'No session data') ?>
+
                     <br>
 
                     No. Matrik:
                     <?= htmlspecialchars($_SESSION['matrik'] ?? 'No session data') ?>
+
                 </div>
 
             <?php endif; ?>
 
 
-            <!-- COOKIES INFORMATION -->
+            <!-- COOKIES -->
+
             <?php if ($show == "cookies"): ?>
 
                 <div class="alert alert-success">
+
                     <h5>Cookies Information</h5>
 
                     Nama:
                     <?= htmlspecialchars($nama_cookie ?: 'No cookie data') ?>
 
                     <br>
+
                     Cookies expire after 7 days.
+
                 </div>
 
             <?php endif; ?>
 
 
-            <!-- MYSQL INFORMATION -->
+            <!-- MYSQL -->
+
             <?php if ($show == "mysql"): ?>
 
                 <div class="alert alert-info">
@@ -104,12 +129,15 @@ $show = $_GET['show'] ?? '';
                     <h5>MySQL - Saved Applications</h5>
 
                     <?php
+
                     $result = $conn->query(
                         "SELECT * FROM permohonan_cuti ORDER BY id DESC"
                     );
+
                     ?>
 
                     <div class="table-responsive">
+
                         <table class="table table-bordered table-striped">
 
                             <tr class="table-primary">
@@ -122,15 +150,21 @@ $show = $_GET['show'] ?? '';
                             <?php while ($row = $result->fetch_assoc()): ?>
 
                             <tr>
+
                                 <td><?= htmlspecialchars($row['id']) ?></td>
+
                                 <td><?= htmlspecialchars($row['nama']) ?></td>
+
                                 <td><?= htmlspecialchars($row['matrik']) ?></td>
+
                                 <td><?= htmlspecialchars($row['jenis_cuti']) ?></td>
+
                             </tr>
 
                             <?php endwhile; ?>
 
                         </table>
+
                     </div>
 
                 </div>
@@ -139,19 +173,24 @@ $show = $_GET['show'] ?? '';
 
 
             <!-- SUCCESS MESSAGE -->
+
             <?php if (isset($_GET['success'])): ?>
 
                 <div class="alert alert-success">
+
                     Permohonan cuti berjaya dihantar!
+
                 </div>
 
             <?php endif; ?>
 
 
-            <!-- LEAVE APPLICATION FORM -->
+            <!-- APPLICATION FORM -->
+
             <form action="proses.php" method="POST">
 
                 <div class="mb-3">
+
                     <label class="form-label">Nama Penuh</label>
 
                     <input type="text"
@@ -159,78 +198,95 @@ $show = $_GET['show'] ?? '';
                     class="form-control"
                     value="<?= htmlspecialchars($nama_cookie) ?>"
                     required>
+
                 </div>
 
 
                 <div class="mb-3">
+
                     <label class="form-label">No. Matrik</label>
 
                     <input type="text"
                     name="matrik"
                     class="form-control"
                     required>
+
                 </div>
 
 
                 <div class="mb-3">
+
                     <label class="form-label">Program / Kelas</label>
 
                     <input type="text"
                     name="program"
                     class="form-control"
                     required>
+
                 </div>
 
 
                 <div class="mb-3">
+
                     <label class="form-label">Jenis Cuti</label>
 
                     <select name="jenis_cuti"
                     class="form-select" required>
 
                         <option value="">-- Pilih Jenis Cuti --</option>
+
                         <option value="Cuti Sakit">Cuti Sakit</option>
+
                         <option value="Cuti Kecemasan">Cuti Kecemasan</option>
+
                         <option value="Cuti Urusan Keluarga">
                             Cuti Urusan Keluarga
                         </option>
+
                         <option value="Lain-lain">Lain-lain</option>
 
                     </select>
+
                 </div>
 
 
                 <div class="row">
 
                     <div class="col-md-6 mb-3">
+
                         <label class="form-label">Tarikh Mula Cuti</label>
 
                         <input type="date"
                         name="tarikh_mula"
                         class="form-control"
                         required>
+
                     </div>
 
 
                     <div class="col-md-6 mb-3">
+
                         <label class="form-label">Tarikh Akhir Cuti</label>
 
                         <input type="date"
                         name="tarikh_akhir"
                         class="form-control"
                         required>
+
                     </div>
 
                 </div>
 
 
                 <div class="mb-3">
+
                     <label class="form-label">Sebab Permohonan</label>
 
                     <textarea name="sebab"
                     class="form-control"
                     rows="4"
                     required></textarea>
+
                 </div>
 
 
@@ -249,9 +305,13 @@ $show = $_GET['show'] ?? '';
 
 
             <div class="text-center mt-3">
+
                 <a href="senarai.php">
+
                     Lihat Senarai Permohonan
+
                 </a>
+
             </div>
 
         </div>
